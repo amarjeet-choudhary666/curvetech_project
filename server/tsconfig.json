@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "CommonJS",
+    "rootDir": "src",
+    "outDir": "dist",
+    "esModuleInterop": true,
+    "strict": true,                 // Master switch
+    "strictNullChecks": true,       // No undefined/null unless explicitly allowed
+    "strictBindCallApply": true,    // Enforce correct `bind`, `call`, `apply`
+    "strictFunctionTypes": true,    // Function parameter bivariance check
+    "strictPropertyInitialization": true, // Class properties must be initialized
+    "noImplicitAny": true,          // Error on variables with implicit `any`
+    "noImplicitThis": true,         // Error on `this` with implicit `any`
+    "alwaysStrict": true,           // Parse in strict mode + emit "use strict"
+    "forceConsistentCasingInFileNames": true, // Catch casing errors
+    "skipLibCheck": true
+  }
+}

@@ -1,0 +1,53 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(uuid())
+  name      String
+  email     String    @unique
+  password  String
+  role      UserRole  @default(USER)
+  devices   Device[]
+  refreshToken String @default("")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model Device {
+  id           String       @id @default(uuid())
+  name         String
+  type         String
+  status       DeviceStatus @default(INACTIVE)
+  lastActiveAt DateTime?
+  owner        User         @relation(fields: [ownerId], references: [id])
+  ownerId      String
+  logs         DeviceLog[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+enum DeviceStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model DeviceLog {
+  id        String   @id @default(uuid())
+  event     String
+  value     Float?
+  timestamp DateTime @default(now())
+  device    Device   @relation(fields: [deviceId], references: [id])
+  deviceId  String
+}
